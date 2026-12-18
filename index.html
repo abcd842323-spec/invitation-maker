@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="description" content="Free Hindi invitation card maker — wedding (shaadi), birthday and anniversary invitation cards online. Naam, date, venue bharo, sundar card download karo. मुफ़्त शादी, जन्मदिन और सालगिरह निमंत्रण कार्ड बनाएं।"/>
+<link rel="icon" href="data:,"/>
+<title>Invitation Card Maker — शादी, जन्मदिन, सालगिरह कार्ड</title>
+<style>
+:root{--bg:#f4f6f1;--surface:#fff;--ink:#1c2a1e;--soft:#4a5a4d;--line:#d3dcc9;--accent:#166e4f;--warm:#c4531d;--gold:#b8860b;--radius:14px;--shadow:0 10px 30px rgba(23,61,42,.10)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 56px}
+.kicker{display:inline-flex;gap:8px;align-items:center;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.kicker::before{content:"";width:26px;height:3px;background:var(--warm);border-radius:2px}
+h1{font-size:clamp(1.9rem,6vw,2.8rem);margin:8px 0 6px;line-height:1.1}h1 .hi{color:var(--accent)}
+.lede{color:var(--soft);margin:0 0 18px;max-width:60ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;font-size:1rem}
+.tab.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+label{display:block;font-weight:700;font-size:.9rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:#fff;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{display:inline-block;border:0;border-radius:999px;padding:13px 22px;font-weight:800;font-size:1rem;cursor:pointer;text-decoration:none;text-align:center}
+.btn-main{background:var(--accent);color:#fff;width:100%;margin-top:16px}
+.btn-wa{background:#25d366;color:#06351a;width:100%;margin-top:10px}
+.btn-gold{background:linear-gradient(135deg,#b8860b,#e6c25a);color:#3a2a00;width:100%;margin-top:10px}
+canvas{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#fffdf5}
+.note{font-size:.88rem;color:var(--soft)}
+.premium{margin-top:20px;background:linear-gradient(135deg,#fff8e1,#fff);border:1.5px solid #e6c25a}
+footer{margin-top:28px;color:var(--soft);font-size:.9rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="kicker">Free Tool · मुफ़्त टूल</span>
+<h1>Invitation Card Maker<br><span class="hi">शादी · जन्मदिन · सालगिरह कार्ड</span></h1>
+<p class="lede">Naam, date aur venue bharo — sundar invitation card taiyaar. <strong>Free download</strong>, koi sign-up nahi, sab aapke phone/browser me banta hai.</p>
+</header>
+
+<div class="tabs" role="tablist">
+<button class="tab on" data-type="wedding">💍 Wedding / शादी</button>
+<button class="tab" data-type="birthday">🎂 Birthday / जन्मदिन</button>
+<button class="tab" data-type="anniversary">❤️ Anniversary / सालगिरह</button>
+</div>
+
+<div class="grid">
+<section class="panel">
+<label id="l-name1">Dulha ka naam / Groom name</label>
+<input id="name1" value="Rahul Kumar"/>
+<label id="l-name2">Dulhan ka naam / Bride name</label>
+<input id="name2" value="Priya Sharma"/>
+<div class="row">
+<div><label>Date / तारीख</label><input id="date" type="date"/></div>
+<div><label>Time / समय</label><input id="time" type="time" value="19:00"/></div>
+</div>
+<label>Venue / स्थान</label>
+<input id="venue" value="Shree Marriage Hall, Robertsganj"/>
+<label>Message / संदेश</label>
+<textarea id="msg" rows="2">Aapki upasthiti hi hamara aashirwad hai. Kripya padhar kar shobha badhayein.</textarea>
+<label>Design colour / रंग</label>
+<select id="theme">
+<option value="maroon">Maroon & Gold (शाही लाल)</option>
+<option value="green">Green & Gold (हरा)</option>
+<option value="pink">Pink & Purple (गुलाबी)</option>
+<option value="blue">Blue & Silver (नीला)</option>
+</select>
+<button class="btn btn-main" id="download">⬇️ Card Download Karo (PNG)</button>
+<a class="btn btn-wa" id="share" target="_blank" rel="noopener">WhatsApp par Share Karo</a>
+<p class="note">Tip: Download karke WhatsApp par photo bhej dein — sabse saaf dikhega.</p>
+</section>
+
+<section class="panel">
+<canvas id="card" width="900" height="1200"></canvas>
+</section>
+</div>
+
+<section class="panel premium">
+<h2 style="margin:0 0 6px">⭐ Premium Design Chahiye? ₹199–₹499</h2>
+<p class="note" style="font-size:1rem;color:var(--ink)">Photo wala designer card, video invitation, ya print-ready design — Mahesh Kumar se banwayein. UPI se payment, WhatsApp par order. Pehle sample dekhein, pasand aaye tabhi payment.</p>
+<a class="btn btn-gold" href="https://wa.me/918543083014?text=Namaste%2C%20mujhe%20premium%20invitation%20card%20banwana%20hai%20(wedding%2Fbirthday%2Fanniversary).%20Rate%20aur%20sample%20bhejiye." target="_blank" rel="noopener">WhatsApp par Order Karo — ₹199 se shuru</a>
+<p class="note">UPI: 8543083014@mbk · 50% advance, baaki design pasand aane par.</p>
+</section>
+
+<footer>By Mahesh Kumar · Free invitation maker — wedding, birthday & anniversary cards in Hindi + English.</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let type='wedding';
+const LABELS={
+ wedding:{n1:'Dulha ka naam / Groom name',n2:'Dulhan ka naam / Bride name',show2:true,msg:'Aapki upasthiti hi hamara aashirwad hai. Kripya padhar kar shobha badhayein.',head:'॥ श्री गणेशाय नमः ॥',title:'Shubh Vivah',sub:'Wedding Invitation',join:'weds'},
+ birthday:{n1:'Birthday wale ka naam / Name',n2:'Age / Umar (optional)',show2:true,msg:'Cake, music aur dher saari masti! Aap zaroor aaiye.',head:'🎉 Happy Birthday 🎉',title:'Birthday Party',sub:'Janmdin ka Nimantran',join:''},
+ anniversary:{n1:'Pati ka naam / Husband name',n2:'Patni ka naam / Wife name',show2:true,msg:'Hamari shaadi ke is khaas din par aapka saath chahiye.',head:'❤️ Happy Anniversary ❤️',title:'Salgirah Mubarak',sub:'Anniversary Invitation',join:'&'}
+};
+const THEMES={
+ maroon:{bg:'#fff8ec',main:'#7b1e2b',accent:'#b8860b',soft:'#8a5a3b'},
+ green:{bg:'#f2fbf4',main:'#14532d',accent:'#b8860b',soft:'#3f6212'},
+ pink:{bg:'#fff5f8',main:'#9d174d',accent:'#7c3aed',soft:'#831843'},
+ blue:{bg:'#eff6ff',main:'#1e3a8a',accent:'#64748b',soft:'#334155'}
+};
+$('date').value=new Date(Date.now()+14*864e5).toISOString().slice(0,10);
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ type=b.dataset.type;const L=LABELS[type];
+ $('l-name1').textContent=L.n1;$('l-name2').textContent=L.n2;$('msg').value=L.msg;
+ if(type==='birthday'){$('name2').value='10th Birthday';}
+ draw();
+});
+['name1','name2','date','time','venue','msg','theme'].forEach(id=>$(id).addEventListener('input',draw));
+function wrap(ctx,text,x,y,maxW,lh){const words=text.split(' ');let line='',yy=y;
+ for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,yy);line=w;yy+=lh}else line=t}
+ if(line)ctx.fillText(line,x,yy);return yy;}
+function draw(){
+ const c=$('card'),x=c.getContext('2d'),T=THEMES[$('theme').value],L=LABELS[type];
+ x.fillStyle=T.bg;x.fillRect(0,0,900,1200);
+ x.strokeStyle=T.accent;x.lineWidth=6;x.strokeRect(28,28,844,1144);
+ x.lineWidth=2;x.strokeRect(48,48,804,1104);
+ x.textAlign='center';
+ x.fillStyle=T.accent;x.font='bold 34px Georgia,serif';x.fillText('✦ ✦ ✦',450,120);
+ x.fillStyle=T.main;x.font='bold 40px Georgia,serif';x.fillText(L.head,450,185);
+ x.font='italic 30px Georgia,serif';x.fillStyle=T.soft;x.fillText(L.sub,450,235);
+ x.fillStyle=T.main;x.font='bold 72px Georgia,serif';x.fillText(L.title,450,330);
+ x.strokeStyle=T.accent;x.beginPath();x.moveTo(250,365);x.lineTo(650,365);x.stroke();
+ x.fillStyle=T.main;x.font='bold 58px Georgia,serif';
+ wrap(x,$('name1').value||'Naam',450,465,760,66);
+ if(L.join){x.font='italic 34px Georgia,serif';x.fillStyle=T.accent;x.fillText('— '+L.join+' —',450,545);}
+ x.fillStyle=T.main;x.font='bold 58px Georgia,serif';
+ wrap(x,$('name2').value||'',450,635,760,66);
+ const d=$('date').value?new Date($('date').value+'T00:00:00'):null;
+ const ds=d?d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
+ x.font='bold 38px Georgia,serif';x.fillStyle=T.main;x.fillText(ds,450,760);
+ x.font='32px Georgia,serif';x.fillStyle=T.soft;
+ x.fillText('Samay / Time: '+($('time').value||''),450,815);
+ wrap(x,'Sthan / Venue: '+($('venue').value||''),450,875,760,42);
+ x.font='italic 30px Georgia,serif';
+ wrap(x,$('msg').value||'',450,985,720,40);
+ x.fillStyle=T.accent;x.font='bold 30px Georgia,serif';x.fillText('✦ Aapka Swagat Hai ✦',450,1115);
+ const txt=encodeURIComponent('Aapko nimantran hai! '+L.title+' — '+$('name1').value+(L.join?' '+L.join+' '+$('name2').value:'')+', '+ds+', '+$('venue').value+'. Card yahan banaya: '+location.href);
+ $('share').href='https://wa.me/?text='+txt;
+}
+$('download').onclick=()=>{const a=document.createElement('a');a.download=type+'-invitation-card.png';a.href=$('card').toDataURL('image/png');a.click();};
+draw();
+</script>
+</body>
+</html>
